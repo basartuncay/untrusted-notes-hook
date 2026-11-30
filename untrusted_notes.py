@@ -5,7 +5,7 @@ Why: agents that save web pages into a notes vault (Obsidian, plain Markdown) tu
 into a prompt injection in your own notes, read later by an agent with more tools. The marker travels with the note;
 this hook repeats the warning every time an agent opens it.
 
-Never blocks, never fails the tool (always exit 0). Reads only the first 2 KB of the file.
+Never blocks, never fails the tool (always exit 0). Reads only the first 64 KB of the file.
 Limit: covers the Read tool only, not `cat` or Grep; pair it with a rule in your CLAUDE.md.
 Markers: env UNTRUSTED_MARKERS, comma separated `key:value` (default "source:untrusted-web").
 Test: python3 -I untrusted_notes.py --selftest
@@ -30,7 +30,7 @@ def is_untrusted(path, marks):
         if not stat.S_ISREG(os.stat(path).st_mode):
             return False
         with open(path, "rb") as f:
-            head = f.read(2048).decode("utf-8", "replace")
+            head = f.read(65536).decode("utf-8-sig", "replace")
     except OSError:
         return False
     lines = head.splitlines()
@@ -49,7 +49,7 @@ def output(stdin_text, marks=None):
         path = json.loads(stdin_text).get("tool_input", {}).get("file_path", "")
     except (ValueError, AttributeError):
         return None
-    if isinstance(path, str) and path.endswith(".md") and is_untrusted(path, marks or markers()):
+    if isinstance(path, str) and path.lower().endswith((".md", ".markdown")) and is_untrusted(path, marks or markers()):
         return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": WARNING}}
     return None
 
