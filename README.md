@@ -45,5 +45,9 @@ Other marker names: set `UNTRUSTED_MARKERS="source:untrusted-web,origin:web"` in
 - Status: it only warns, it never blocks; an agent can ignore the warning.
 - It is a reminder, not a sandbox. Keep agents that read the web away from your files and secrets; this covers the step after.
 
+## Feedback
+
+If this was useful to you, a ⭐ on GitHub helps others find it. Bug reports, questions and results that disagree with mine are welcome as [issues](https://github.com/basartuncay/untrusted-notes-hook/issues).
+
 ## License
 MIT
